@@ -1,4 +1,4 @@
-import styled, { ThemeProvider, createGlobalStyle } from 'styled-components'
+import { ThemeProvider } from 'styled-components'
 import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { ProductProvider } from './context/ProductContext'
@@ -17,48 +17,10 @@ import Cities from './pages/Cities'
 import Carriers from './pages/Carriers'
 import Profile from './pages/Profile'
 import Settings from './pages/Settings'
+import { AppShell, Content, Main } from './styles/layout'
+import { GlobalStyle } from './styles/global'
+import { theme } from './styles/theme'
 
-const GlobalStyle = createGlobalStyle`
-  * { box-sizing: border-box; }
-  html, body, #root { height: 100%; }
-  body { margin: 0; font-family: Inter, system-ui, Arial, sans-serif; background: ${({ theme }) => theme.colors.bg}; color: ${({ theme }) => theme.colors.text}; }
-  a { color: inherit; text-decoration: none; }
-  input, select, textarea, button { font-family: inherit; }
-`
-
-const theme = {
-  colors: {
-    bg: '#f5f5f5',
-    surface: '#ffffff',
-    border: '#e5e7eb',
-    primary: '#22c55e',
-    danger: '#ef4444',
-    text: '#333333',
-    muted: '#666666',
-  }
-}
-
-const AppShell = styled.div`
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  height: 100%;
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
-`
-
-const Content = styled.div`
-  display: grid;
-  grid-template-rows: 64px 1fr;
-  height: 100%;
-`
-
-const Main = styled.div`
-  padding: 16px;
-  @media (max-width: 768px) {
-    padding-bottom: 88px; /* espaço para a barra móvel */
-  }
-`
 
 function AppLayout({ children }) {
   return (

@@ -1,36 +1,6 @@
-import styled from 'styled-components'
 import { useEffect, useState } from 'react'
 import { Button } from '../components/ui/Button'
-
-const Page = styled.div`
-  display: flex; flex-direction: column; gap: 16px;
-`
-
-const Card = styled.div`
-  background: ${({ theme }) => theme.colors.surface};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: 12px; padding: 16px; max-width: 980px; box-shadow: 0 10px 20px rgba(0,0,0,0.04);
-`
-
-const Row = styled.div`
-  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-  @media (max-width: 768px) { grid-template-columns: 1fr; }
-`
-
-const Field = styled.div`
-  display: flex; flex-direction: column; gap: 6px;
-  label { color: ${({ theme }) => theme.colors.muted }; }
-  input { background: #f7f7f7; border: 1px solid ${({ theme }) => theme.colors.border}; color: ${({ theme }) => theme.colors.text}; padding: 10px; border-radius: 8px; }
-`
-
-const PreviewBox = styled.div`
-  display: flex; align-items: center; justify-content: center; border: 1px solid ${({ theme }) => theme.colors.border}; border-radius: 12px;
-  background: #ffffff; min-height: 120px; overflow: hidden;
-`
-
-const Hint = styled.small`
-  color: ${({ theme }) => theme.colors.muted };
-`
+import { Page, Card, Row, Field, PreviewBox, Hint, Column, SectionTitle, Title, ActionsBar } from './Settings.styles'
 
 function fileToDataUrl(file) {
   return new Promise((resolve, reject) => {
@@ -93,11 +63,11 @@ export default function Settings() {
 
   return (
     <Page>
-      <h1 style={{ margin: 0 }}>Configurações</h1>
+      <Title>Configurações</Title>
       <Card>
-        <h3 style={{ margin: '0 0 12px 0', color: '#64748b' }}>Identidade visual</h3>
+        <SectionTitle>Identidade visual</SectionTitle>
         <Row>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <Column>
             <Field>
               <label>Logo do Sidebar (URL)</label>
               <input placeholder="https://..." value={logoUrl} onChange={e => setLogoUrl(e.target.value)} />
@@ -111,9 +81,9 @@ export default function Settings() {
                 <span style={{ color: '#64748b' }}>Sem logo</span>
               )}
             </PreviewBox>
-          </div>
+          </Column>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <Column>
             <Field>
               <label>Favicon (URL)</label>
               <input placeholder="https://..." value={faviconUrl} onChange={e => setFaviconUrl(e.target.value)} />
@@ -127,13 +97,12 @@ export default function Settings() {
                 <span style={{ color: '#64748b' }}>Sem favicon</span>
               )}
             </PreviewBox>
-          </div>
+          </Column>
         </Row>
-
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 12 }}>
+        <ActionsBar>
           <Button $variant="secondary" onClick={() => { setLogoUrl(''); setFaviconUrl('') }}>Limpar</Button>
           <Button $variant="primary" onClick={save} disabled={saving}>{saving ? 'Salvando...' : 'Salvar'}</Button>
-        </div>
+        </ActionsBar>
       </Card>
     </Page>
   )
