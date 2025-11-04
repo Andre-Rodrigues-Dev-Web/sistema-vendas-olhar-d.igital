@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { ProductProvider } from './context/ProductContext'
 import Sidebar from './components/Sidebar'
 import Topbar from './components/Topbar'
+import MobileNav from './components/MobileNav'
 import ProductList from './pages/ProductList'
 import ProductForm from './pages/ProductForm'
 import ProductDetail from './pages/ProductDetail'
@@ -49,6 +50,9 @@ const Content = styled.div`
 
 const Main = styled.div`
   padding: 16px;
+  @media (max-width: 768px) {
+    padding-bottom: 88px; /* espaço para a barra móvel */
+  }
 `
 
 function AppLayout({ children }) {
@@ -58,6 +62,7 @@ function AppLayout({ children }) {
       <Content>
         <Topbar />
         <Main>{children}</Main>
+        <MobileNav />
       </Content>
     </AppShell>
   )

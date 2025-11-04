@@ -17,8 +17,13 @@ export default function RichTextEditor({ value = '', onChange }) {
   const [blockType, setBlockType] = useState('p')
 
   useEffect(() => {
-    if (editorRef.current) {
-      editorRef.current.innerHTML = value || ''
+    if (!editorRef.current) return
+    const current = editorRef.current.innerHTML
+    const next = value || ''
+    // Só atualiza o conteúdo quando for diferente do atual,
+    // evitando resetar a seleção/caret durante a digitação.
+    if (current !== next) {
+      editorRef.current.innerHTML = next
     }
   }, [value])
 

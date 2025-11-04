@@ -12,14 +12,15 @@ const Card = styled.div`
 `
 
 const TableWrap = styled.div`
-  width: 100%; overflow-x: auto;
+  width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
 `
 
 const Table = styled.table`
   width: 100%; border-collapse: collapse; margin-top: 8px;
-  th, td { border-bottom: 1px solid ${({ theme }) => theme.colors.border}; padding: 8px; text-align: left; }
+  th, td { border-bottom: 1px solid ${({ theme }) => theme.colors.border}; padding: 8px; text-align: left; word-break: break-word; }
   th { color: ${({ theme }) => theme.colors.muted }; font-weight: 600; }
   min-width: 820px;
+  @media (max-width: 640px) { th, td { font-size: 12px; } }
 `
 
 const Actions = styled.div`
