@@ -1,4 +1,5 @@
 import styled, { ThemeProvider, createGlobalStyle } from 'styled-components'
+import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { ProductProvider } from './context/ProductContext'
 import Sidebar from './components/Sidebar'
@@ -12,6 +13,10 @@ import Orders from './pages/Orders'
 import Reports from './pages/Reports'
 import Suppliers from './pages/Suppliers'
 import Customers from './pages/Customers'
+import Cities from './pages/Cities'
+import Carriers from './pages/Carriers'
+import Profile from './pages/Profile'
+import Settings from './pages/Settings'
 
 const GlobalStyle = createGlobalStyle`
   * { box-sizing: border-box; }
@@ -69,6 +74,18 @@ function AppLayout({ children }) {
 }
 
 export default function App() {
+  useEffect(() => {
+    const fav = localStorage.getItem('app.faviconUrl')
+    if (fav) {
+      let link = document.querySelector('link[rel="icon"]')
+      if (!link) {
+        link = document.createElement('link')
+        link.setAttribute('rel', 'icon')
+        document.head.appendChild(link)
+      }
+      link.setAttribute('href', fav)
+    }
+  }, [])
   return (
     <ThemeProvider theme={theme}>
       <GlobalStyle />
@@ -81,6 +98,10 @@ export default function App() {
             <Route path="/reports" element={<AppLayout><Reports /></AppLayout>} />
             <Route path="/suppliers" element={<AppLayout><Suppliers /></AppLayout>} />
             <Route path="/customers" element={<AppLayout><Customers /></AppLayout>} />
+            <Route path="/cities" element={<AppLayout><Cities /></AppLayout>} />
+            <Route path="/carriers" element={<AppLayout><Carriers /></AppLayout>} />
+            <Route path="/profile" element={<AppLayout><Profile /></AppLayout>} />
+            <Route path="/settings" element={<AppLayout><Settings /></AppLayout>} />
             <Route path="/products" element={<AppLayout><ProductList /></AppLayout>} />
             <Route path="/products/create" element={<AppLayout><ProductForm mode="create" /></AppLayout>} />
             <Route path="/products/:id" element={<AppLayout><ProductDetail /></AppLayout>} />

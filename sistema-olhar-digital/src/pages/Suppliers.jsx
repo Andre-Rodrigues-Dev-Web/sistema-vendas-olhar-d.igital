@@ -21,19 +21,24 @@ const Field = styled.div`
 
 const TableWrap = styled.div`
   width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 12px;
+  @media (max-width: 768px) { display: none; }
 `
 
 const Table = styled.table`
   width: 100%; border-collapse: collapse; margin-top: 8px;
   th, td { border-bottom: 1px solid ${({ theme }) => theme.colors.border}; padding: 8px; text-align: left; word-break: break-word; }
   th { color: ${({ theme }) => theme.colors.muted }; font-weight: 600; }
-  min-width: 720px;
+  min-width: 640px;
   @media (max-width: 640px) { th, td { font-size: 12px; } }
 `
 
 const Filters = styled.div`
   display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0;
   input, select { padding: 8px 12px; border: 1px solid #e5e7eb; border-radius: 8px; }
+  @media (max-width: 640px) {
+    width: 100%;
+    input, select { flex: 1 1 100%; width: 100%; }
+  }
 `
 
 const Actions = styled.div`
@@ -58,6 +63,18 @@ const ModalHeader = styled.div`
 
 const Helper = styled.div`
   font-size: 0.85rem; color: ${({ error }) => error ? '#b91c1c' : '#6b7280'};
+`
+
+const MobileList = styled.div`
+  display: none; gap: 10px; margin-top: 12px;
+  @media (max-width: 768px) { display: grid; }
+`
+
+const SupplierCard = styled.div`
+  border: 1px solid ${({ theme }) => theme.colors.border}; border-radius: 12px; padding: 12px;
+  background: #fbfbfb; display: grid; gap: 6px; word-break: break-word;
+  .name { font-weight: 600; color: ${({ theme }) => theme.colors.text}; }
+  .meta { color: ${({ theme }) => theme.colors.muted}; font-size: 0.9rem; }
 `
 
 function maskCnpj(raw) {
@@ -212,6 +229,16 @@ export default function Suppliers() {
             </tbody>
           </Table>
         </TableWrap>
+        <MobileList>
+          {visible.map((s, i) => (
+            <SupplierCard key={i}>
+              <div className="name">{s.name}</div>
+              <div className="meta">{s.email || '—'}</div>
+              <div className="meta">{s.phone || '—'}</div>
+              <div className="meta">{s.city || '—'}</div>
+            </SupplierCard>
+          ))}
+        </MobileList>
       </Card>
     </div>
   )

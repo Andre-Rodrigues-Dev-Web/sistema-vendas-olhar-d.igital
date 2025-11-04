@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 import { NavLink } from 'react-router-dom'
-import { FiHome, FiShoppingCart, FiBox, FiBarChart2, FiUsers } from 'react-icons/fi'
+import { FiHome, FiShoppingCart, FiBox, FiBarChart2, FiUsers, FiUser } from 'react-icons/fi'
 
 const Bar = styled.nav`
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
@@ -25,6 +25,7 @@ export default function MobileNav() {
       <Item to="/products"><FiBox /> Produtos</Item>
       <Item to="/reports"><FiBarChart2 /> Relatórios</Item>
       <Item to="/customers"><FiUsers /> Clientes</Item>
+      <Item to="/profile"><FiUser /> Perfil</Item>
     </Bar>
   )
 }
